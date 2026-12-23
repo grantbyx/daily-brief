@@ -6,8 +6,7 @@ from datetime import datetime
 LOCATION = os.environ.get("WEATHER_LOCATION", "New+York")
 
 def get_weather():
-    # Uses wttr.in JSON format (no API key needed)
-    url = f"https://wttr.in{LOCATION}?format=j1"
+    url = f"https://wttr.in{LOCATION}?format=j1" # uses wttr.in JSON format (no API key needed)
     try:
         res = requests.get(url, timeout=10).json()
         current = res["current_condition"][0]
@@ -22,7 +21,7 @@ def get_weather():
     except Exception as e:
         return f"Could not fetch weather: {e}"
 
-def get_headlines(feed_url, limit=3):
+def get_headlines(feed_url, limit=5):
     feed = feedparser.parse(feed_url)
     items = []
     for entry in feed.entries[:limit]:
@@ -33,14 +32,10 @@ def main():
     date_str = datetime.now().strftime("%A, %B %d")
     weather = get_weather()
 
-    # Example RSS Feeds (Hacker News & NPR News)
-    tech_news = get_headlines("https://hnrss.org", limit=3)
-    world_news = get_headlines("https://npr.org", limit=3)
+    ## NPR news headlines
+    #world_news = get_headlines("https://npr.org", limit=3)
 
-    print("## Morning Briefing — {date_str}\n\n")
-    print("### Weather ({LOCATION})\n{weather}\n\n")
-    print("### Top Headlines\n{world_news}\n\n")
-    print("### Tech News\n{tech_news}")
+    print(date_str)
 
     # send payload
     # to be added later
