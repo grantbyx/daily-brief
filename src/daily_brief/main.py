@@ -10,23 +10,25 @@ RECIPIENTS = [
     ("grantbyxbe@yahoo.com", "Cincinnati"),
     ("grantbyxbe@yahoo.com", "New+York")
 ]
-NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" #"https://www.npr.org/rss/rss.php?id=1004"
-NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml" #"https://www.npr.org/rss/rss.php?id=1004"
+NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" # 1004 is world news
+NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml"    # 1055 is sports
 
 
 def get_weather(location: str) -> str:
     url = f"https://wttr.in/{location}?format=j1" # uses 'wttr.in' JSON format (no API key needed)
+
     try:
-        res = requests.get(url, timeout=10).json()
-        current = res["current_condition"][0]
-        today = res["weather"][0]
+        site_date = requests.get(url, timeout=10).json()
+        print(site_date)
+    #     current = site_date["current_condition"][0]
+    #     today = site_date["weather"][0]
 
-        desc = current["weatherDesc"][0]["value"]
-        temp_f = current["temp_F"]
-        high_f = today["maxtempF"]
-        low_f = today["mintempF"]
+    #     desc = current["weatherDesc"][0]["value"]
+    #     temp_f = current["temp_F"]
+    #     high_f = today["maxtempF"]
+    #     low_f = today["mintempF"]
 
-        return f"{desc} | Currently {temp_f}°F (High: {high_f}°F / Low: {low_f}°F)"
+    #     return f"{desc} | Currently {temp_f}°F (High: {high_f}°F / Low: {low_f}°F)"
     except Exception as e:
         return f"Could not fetch weather: {e}"
 
@@ -62,28 +64,24 @@ def main() -> None:
     headlines = get_site_data(NPR_HEADLINES, limit=5)
     sports = get_site_data(NPR_SPORTS, limit=5)
 
-    # output testing
-    payload = (
-        f"TEST's Daily Brief\n"
-        f"{date_string}\n\n"
-        # weather
-        f"Headlines:{headlines}\n"
-        f"Headlines:{sports}\n"
-    )
-    print(payload)
+    #smtp_user = os.environ["SMTP_USER"]
+    #app_password = os.environ["SMTP_APP_PASSWORD"]
 
-    # smtp_user = os.environ["SMTP_USER"]
-    # app_password = os.environ["SMTP_APP_PASSWORD"]
+    for to_email, location in RECIPIENTS:
+        weather = get_weather(location)
+        display_location = location.replace("+", " ")
 
-    # for to_email, location in RECIPIENTS:
-    #     weather = get_weather(location)
-    #     display_location = location.replace("+", " ")
+        payload = (
+            f"TEST's Daily Brief\n"
+            f"{date_string}\n\n"
+            f"{display_location} Weather:\n{weather}\n"
+            f"Headlines:\n{headlines}\n"
+            f"Sports:\n{sports}\n"
+        )
+        print(payload)
 
-    #     payload = (
-    #     )
-
-    #     email_subject = f"Daily Brief ({display_location}) — {date_string}"
-    #     send_email(smtp_user, app_password, to_email, email_subject, payload)
+        #email_subject = f"Daily Brief ({display_location}) — {date_string}"
+        #send_email(smtp_user, app_password, to_email, email_subject, payload)
 
 if __name__ == "__main__":
     main()
