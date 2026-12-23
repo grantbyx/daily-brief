@@ -4,5 +4,5 @@
 This repository is used to create and distribute a Daily Brief to specific contacts.
 
 ### What is a Daily Brief?
-A Daily Brief is a NEWS (**n**ew **e**vents, **w**eather, and **s**ports) collection that is intended to keep users up to date with the upcoming day's events.
+A Daily Brief is a NEWS (<u>n</u>ew **e**vents, **w**eather, and **s**ports) collection that is intended to keep users up to date with the upcoming day's events.
 This aims to prevent endless scrolling on a multitude of apps - with the end goal being the Daily Brief acts as a single source of truth.
