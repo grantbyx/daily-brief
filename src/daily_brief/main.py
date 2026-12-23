@@ -29,13 +29,13 @@ def get_headlines(feed_url, limit=5):
     return "\n".join(items)
 
 def main():
-    date_str = datetime.now().strftime("%A, %B %d")
+    date_string = datetime.now().strftime("%A, %B %d %Y") # Wednesday, December 23 2026
     weather = get_weather()
 
     ## NPR news headlines
     #world_news = get_headlines("https://npr.org", limit=3)
 
-    print(date_str)
+    print(date_string)
 
     # send payload
     # to be added later
