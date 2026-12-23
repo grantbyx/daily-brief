@@ -57,15 +57,15 @@ def send_email(
 
 
 def main() -> None:
-    smtp_user = os.environ["SMTP_USER"]
-    app_password = os.environ["SMTP_APP_PASSWORD"]
-
     date_string = datetime.now().strftime("%A, %B %d, %Y") # Wednesday, December 23 2026
     headlines = get_headlines(NPR_FEED, limit=5)
 
     #testing
     print(date_string)
     print(headlines)
+
+    # smtp_user = os.environ["SMTP_USER"]
+    # app_password = os.environ["SMTP_APP_PASSWORD"]
 
     # for to_email, location in RECIPIENTS:
     #     weather = get_weather(location)
