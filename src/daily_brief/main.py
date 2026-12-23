@@ -10,7 +10,8 @@ RECIPIENTS = [
     ("grantbyxbe@yahoo.com", "Cincinnati"),
     ("grantbyxbe@yahoo.com", "New+York")
 ]
-NPR_FEED = "https://www.npr.org/rss/rss.php?id=1004"
+NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" #"https://www.npr.org/rss/rss.php?id=1004"
+NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml" #"https://www.npr.org/rss/rss.php?id=1004"
 
 
 def get_weather(location: str) -> str:
@@ -30,11 +31,11 @@ def get_weather(location: str) -> str:
         return f"Could not fetch weather: {e}"
 
 
-def get_headlines(feed_url: str, limit: int = 5) -> str:
+def get_site_data(feed_url: str, limit: int = 5) -> str:
     feed = feedparser.parse(feed_url)
     items = []
     for entry in feed.entries[:limit]:
-        items.append(f"• {entry.title}\n  {entry.link}")
+        items.append(f"• {entry.title} -> [Link]({entry.link})")
     return "\n".join(items)
 
 
@@ -58,14 +59,16 @@ def send_email(
 
 def main() -> None:
     date_string = datetime.now().strftime("%A, %B %d, %Y") # Wednesday, December 23 2026
-    headlines = get_headlines(NPR_FEED, limit=5)
+    headlines = get_site_data(NPR_HEADLINES, limit=5)
+    sports = get_site_data(NPR_SPORTS, limit=5)
 
     # output testing
     payload = (
         f"TEST's Daily Brief\n"
         f"{date_string}\n\n"
-
-        f"Headlines:\n{headlines}"
+        # weather
+        f"Headlines:{headlines}\n"
+        f"Headlines:{sports}\n"
     )
     print(payload)
 
