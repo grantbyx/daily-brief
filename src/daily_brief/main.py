@@ -62,8 +62,9 @@ def main() -> None:
 
     # output testing
     payload = (
-        f"TEST's Daily Brief"
+        f"TEST's Daily Brief\n"
         f"{date_string}\n"
+        f"\n"
 
         f"Headlines:\n{headlines}"
     )
