@@ -1,0 +1,27 @@
+name: Daily Brief
+
+on:
+  # schedule:
+  #   - cron: '0 12 * * *' # runs at 12:00 UTC every day (7:00 AM EST / 8:00 AM EDT)
+  workflow_dispatch: # used for manual runs
+
+jobs:
+  daily-brief:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Python Script
+        # env:
+        #   WEBHOOK_URL: ${{ secrets.BRIEFING_WEBHOOK_URL }}
+        run: python3 main.py
