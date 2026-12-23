@@ -61,8 +61,12 @@ def main() -> None:
     headlines = get_headlines(NPR_FEED, limit=5)
 
     #testing
-    print(date_string)
-    print(headlines)
+    payload = (
+        f"{date_string}\n"
+        f"Weather ({display_location}): {weather}\n\n"
+        f"Headlines:\n{headlines}"
+    )
+    print(payload)
 
     # smtp_user = os.environ["SMTP_USER"]
     # app_password = os.environ["SMTP_APP_PASSWORD"]
