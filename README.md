@@ -1,6 +1,4 @@
-# daily-brief
-
-## Overview
+# Overview
 This repository is used to create and distribute a Daily Brief to specific contacts.
 
 ### What is a Daily Brief?
