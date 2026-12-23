@@ -22,6 +22,4 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run Python Script
-        # env:
-        #   WEBHOOK_URL: ${{ secrets.BRIEFING_WEBHOOK_URL }}
-        run: python3 main.py
+        run: python3 src/daily_brief/main.py

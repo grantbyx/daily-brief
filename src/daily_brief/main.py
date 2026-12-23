@@ -3,7 +3,6 @@ import requests
 import feedparser
 from datetime import datetime
 
-WEBHOOK_URL = os.environ.get("WEBHOOK_URL")
 LOCATION = os.environ.get("WEATHER_LOCATION", "New+York")
 
 def get_weather():
@@ -31,9 +30,6 @@ def get_headlines(feed_url, limit=3):
     return "\n".join(items)
 
 def main():
-    if not WEBHOOK_URL:
-        raise ValueError("Missing BRIEFING_WEBHOOK_URL environment variable.")
-
     date_str = datetime.now().strftime("%A, %B %d")
     weather = get_weather()
 
@@ -41,14 +37,13 @@ def main():
     tech_news = get_headlines("https://hnrss.org", limit=3)
     world_news = get_headlines("https://npr.org", limit=3)
 
-    message = (
-        f"## ☀️ Morning Briefing — {date_str}\n\n"
-        f"### 🌤️ Weather ({LOCATION})\n{weather}\n\n"
-        f"### 🌍 Top Headlines\n{world_news}\n\n"
-        f"### 💻 Tech News\n{tech_news}"
-    )
+    print("## Morning Briefing — {date_str}\n\n")
+    print("### Weather ({LOCATION})\n{weather}\n\n")
+    print("### Top Headlines\n{world_news}\n\n")
+    print("### Tech News\n{tech_news}")
 
     # send payload
+    # to be added later
 
 if __name__ == "__main__":
     main()
