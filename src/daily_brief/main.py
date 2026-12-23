@@ -1,6 +1,6 @@
 import os
-#import smtplib
-#from email.message import EmailMessage
+import smtplib
+from email.message import EmailMessage
 from datetime import datetime
 import requests
 import feedparser
@@ -60,9 +60,11 @@ def main() -> None:
     date_string = datetime.now().strftime("%A, %B %d, %Y") # Wednesday, December 23 2026
     headlines = get_headlines(NPR_FEED, limit=5)
 
-    #testing
+    # output testing
     payload = (
+        f"TEST's Daily Brief"
         f"{date_string}\n"
+
         f"Headlines:\n{headlines}"
     )
     print(payload)
@@ -75,9 +77,6 @@ def main() -> None:
     #     display_location = location.replace("+", " ")
 
     #     payload = (
-    #         f"{date_string}\n"
-    #         f"Weather ({display_location}): {weather}\n\n"
-    #         f"Headlines:\n{headlines}"
     #     )
 
     #     email_subject = f"Daily Brief ({display_location}) — {date_string}"
