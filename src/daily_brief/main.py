@@ -63,7 +63,6 @@ def main() -> None:
     #testing
     payload = (
         f"{date_string}\n"
-        f"Weather ({display_location}): {weather}\n\n"
         f"Headlines:\n{headlines}"
     )
     print(payload)
