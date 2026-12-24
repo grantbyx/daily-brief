@@ -34,6 +34,16 @@ def get_weather(location: str) -> str:
         return f"Could not fetch weather data: {e}"
 
 
+def get_traffic(location: str) -> str:
+    car_url = f"https://news.google.com/rss/search?q={location}+highway+traffic+accidents&hl=en-US&gl=US&ceid=US:en"
+    transit_url = f"https://news.google.com/rss/search?q={location}+train+OR+rail+OR+transit+delays&hl=en-US&gl=US&ceid=US:en"
+
+    car_html = get_site_data(car_url, limit=3)
+    transit_html = get_site_data(transit_url, limit=3)
+
+    return f"<h4>Roads &amp; Traffic</h4>\n{car_html}\n<h4>Train &amp; Transit</h4>\n{transit_html}"
+
+
 def get_site_data(feed_url: str, limit: int = 3) -> str:
     feed = feedparser.parse(feed_url)
     items = []
@@ -78,8 +88,9 @@ def main() -> None:
     smtp_app_password = os.environ["SMTP_APP_PASSWORD"]
 
     for email, name, location in RECIPIENTS:
-        weather = get_weather(location)
         display_location = location.replace("+", " ")
+        weather = get_weather(location)
+        traffic = get_traffic(location)
         local_url = get_local_news_url(location)
         local_headlines = get_site_data(local_url, limit=3)
 
@@ -93,7 +104,7 @@ def main() -> None:
         <p>{html.escape(weather)}</p>
 
         <h3>Local Traffic</h3>
-        <p>Coming soon...</p>
+        {traffic}
 
         <h3>World Headlines</h3>
         {world_headlines}
@@ -115,6 +126,7 @@ def main() -> None:
 
         email_subject = f"Daily Brief - {date_string}"
         send_email(smtp_user, smtp_app_password, email, email_subject, payload)
+
 
 if __name__ == "__main__":
     main()
