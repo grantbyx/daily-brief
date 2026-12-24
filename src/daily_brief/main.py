@@ -11,8 +11,9 @@ RECIPIENTS = [
     ("grantbyxbe@yahoo.com", "Grant", "Cincinnati"), # may be written as 'New+York'
     #("vbyxbe0208@gmail.com", "Vanessa", "Cincinnati")
 ]
-NPR_WORLD_HEADLINES = "https://feeds.npr.org/1002/rss.xml" # 1002 is top stories
-NPR_SPORTS          = "https://feeds.npr.org/1055/rss.xml" # 1055 is sports
+NPR_WORLD_HEADLINES    = "https://feeds.npr.org/1004/rss.xml" # 1004 is world
+NPR_NATIONAL_HEADLINES = "https://feeds.npr.org/1003/rss.xml" # 1003 is national
+NPR_SPORTS             = "https://feeds.npr.org/1055/rss.xml" # 1055 is sports
 
 
 def get_weather(location: str) -> str:
@@ -70,6 +71,7 @@ def send_email(
 def main() -> None:
     date_string = datetime.now().strftime("%A, %B %d %Y") # Wednesday, December 23 2026
     world_headlines = get_site_data(NPR_WORLD_HEADLINES, limit=3)
+    national_headlines = get_site_data(NPR_NATIONAL_HEADLINES, limit=3)
     sports = get_site_data(NPR_SPORTS, limit=3)
 
     smtp_user = os.environ["SMTP_USER"]
@@ -95,6 +97,9 @@ def main() -> None:
 
         <h3>World Headlines</h3>
         {world_headlines}
+
+        <h3>National Headlines</h3>
+        {national_headlines}
 
         <h3>Local Headlines</h3>
         {local_headlines}
