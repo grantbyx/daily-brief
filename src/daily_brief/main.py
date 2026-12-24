@@ -8,8 +8,8 @@ import feedparser
 
 # variables
 RECIPIENTS = [
-    ("grantbyxbe@yahoo.com", "Grant", "Cincinnati"),
-    #("grantbyxbe@yahoo.com", "Grant2", "New+York")
+    ("grantbyxbe@yahoo.com", "Grant", "Cincinnati"), # may be written as 'New+York'
+    ("vbyxbe0208@gmail.com", "Vanessa", "Cincinnati")
 ]
 NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" # 1004 is world news
 NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml"    # 1055 is sports
@@ -28,7 +28,7 @@ def get_weather(location: str) -> str:
         high_f = today["maxtempF"]
         low_f = today["mintempF"]
 
-        return f"{weather_description} | Currently {temp_f}°F (High: {high_f}°F / Low: {low_f}°F)"
+        return f"{weather_description} | Currently {temp_f}°F (High {high_f}°F / Low {low_f}°F)"
     except Exception as e:
         return f"Could not fetch weather data: {e}"
 
