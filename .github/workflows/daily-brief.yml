@@ -3,9 +3,9 @@ name: Daily Brief
 on:
   # schedule:
   #   - cron: '0 12 * * *' # runs at 12:00 UTC every day (7:00 AM EST / 8:00 AM EDT)
-  push:
-    branches:
-      - main
+  # push:
+  #   branches:
+  #     - main
   workflow_dispatch: # used for manual runs
 
 jobs:
