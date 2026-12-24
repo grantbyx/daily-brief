@@ -40,7 +40,6 @@ def get_site_data(feed_url: str, limit: int = 5) -> tuple[str, str]:
     for entry in feed.entries[:limit]:
         title = html.escape(entry.title)
         link = html.escape(entry.link, quote=True)
-
         items.append(f'<li>{title} &rarr; <a href="{link}">Link</a></li>')
 
     return f"<ul>\n{''.join(items)}\n</ul>"
@@ -90,6 +89,9 @@ def main() -> None:
 
         <h3>Sports</h3>
         {sports}
+
+        <h4>Interested in contributing?</h4>
+        <p><a href="https://github.com/grantbyx/daily-brief">About</a></p>
     </body>
 </html>
 """
