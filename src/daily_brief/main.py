@@ -1,4 +1,5 @@
 import os
+import html
 import smtplib
 from email.message import EmailMessage
 from datetime import datetime
@@ -32,12 +33,19 @@ def get_weather(location: str) -> str:
         return f"Could not fetch weather data: {e}"
 
 
-def get_site_data(feed_url: str, limit: int = 5) -> str:
+def get_site_data(feed_url: str, limit: int = 5) -> tuple[str, str]:
     feed = feedparser.parse(feed_url)
-    items = []
+    plain_items = []
+    html_items = []
+
     for entry in feed.entries[:limit]:
-        items.append(f"• {entry.title} -> [Link]({entry.link})")
-    return "\n".join(items)
+        title = html.escape(entry.title)
+        link = html.escape(entry.link, quote=True)
+
+        plain_items.append(f"• {entry.title}\n  {entry.link}")
+        html_items.append(f'<li>{title} &rarr; <a href="{link}">Link</a></li>')
+
+    return "\n".join(plain_items), f"<ul>\n{''.join(html_items)}\n</ul>"
 
 
 def send_email(
@@ -45,13 +53,13 @@ def send_email(
     smtp_app_password: str,
     email: str,
     subject: str,
-    body: str,
+    html_body: str,
 ) -> None:
     msg = EmailMessage()
     msg["From"] = smtp_user
     msg["To"] = email
     msg["Subject"] = subject
-    msg.set_content(body)
+    msg.add_alternative(html_body, subtype="html")
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
         server.login(smtp_user, smtp_app_password)
@@ -59,7 +67,7 @@ def send_email(
 
 
 def main() -> None:
-    date_string = datetime.now().strftime("%A, %B %d, %Y") # Wednesday, December 23 2026
+    date_string = datetime.now().strftime("%A, %B %d %Y") # Wednesday, December 23 2026
     headlines = get_site_data(NPR_HEADLINES, limit=5)
     sports = get_site_data(NPR_SPORTS, limit=5)
 
@@ -70,16 +78,25 @@ def main() -> None:
         weather = get_weather(location)
         display_location = location.replace("+", " ")
 
-        payload = (
-            f"{name}'s Daily Brief\n"
-            f"{date_string}\n\n"
-            f"{display_location} Weather:\n{weather}\n"
-            f"Headlines:\n{headlines}\n"
-            f"Sports:\n{sports}\n"
-        )
-        #print(payload)
+        payload = f"""\
+<html>
+    <body style="font-family: Arial, sans-serif; line-height: 1.5; color: #222;">
+        <h2>{html.escape(name)}'s Daily Brief</h2>
+        <p>{html.escape(date_string)}</p>
 
-        email_subject = f"Daily Brief — {date_string}"
+        <h3>{html.escape(display_location)} Weather</h3>
+        <p>{html.escape(weather)}</p>
+
+        <h3>Headlines</h3>
+        {headlines}
+
+        <h3>Sports</h3>
+        {sports}
+    </body>
+</html>
+"""
+
+        email_subject = f"Daily Brief - {date_string}"
         send_email(smtp_user, smtp_app_password, email, email_subject, payload)
 
 if __name__ == "__main__":
