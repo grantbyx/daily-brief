@@ -19,19 +19,17 @@ def get_weather(location: str) -> str:
 
     try:
         site_date = requests.get(url, timeout=10).json()
-        current = site_date["current_condition"][0]
+        current_condition = site_date["current_condition"][0]
         today = site_date["weather"][0]
 
-        print(current, today)
-
-        desc = current["weatherDesc"][0]["value"]
-        temp_f = current["temp_F"]
+        weather_description = current_condition["weatherDesc"][0]["value"]
+        temp_f = current_condition["temp_F"]
         high_f = today["maxtempF"]
         low_f = today["mintempF"]
 
-        return f"{desc} | Currently {temp_f}°F (High: {high_f}°F / Low: {low_f}°F)"
+        return f"{weather_description} | Currently {temp_f}°F (High: {high_f}°F / Low: {low_f}°F)"
     except Exception as e:
-        return f"Could not fetch weather: {e}"
+        return f"Could not fetch weather data: {e}"
 
 
 def get_site_data(feed_url: str, limit: int = 5) -> str:
