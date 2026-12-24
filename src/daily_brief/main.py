@@ -34,16 +34,6 @@ def get_weather(location: str) -> str:
         return f"Could not fetch weather data: {e}"
 
 
-def get_traffic(location: str) -> str:
-    car_url = f"https://news.google.com/rss/search?q={location}+highway+traffic+accidents&hl=en-US&gl=US&ceid=US:en"
-    transit_url = f"https://news.google.com/rss/search?q={location}+train+OR+rail+OR+transit+delays&hl=en-US&gl=US&ceid=US:en"
-
-    car_html = get_site_data(car_url, limit=3)
-    transit_html = get_site_data(transit_url, limit=3)
-
-    return f"<h4>Roads &amp; Traffic</h4>\n{car_html}\n<h4>Train &amp; Transit</h4>\n{transit_html}"
-
-
 def get_site_data(feed_url: str, limit: int = 3) -> str:
     feed = feedparser.parse(feed_url)
     items = []
@@ -90,7 +80,6 @@ def main() -> None:
     for email, name, location in RECIPIENTS:
         display_location = location.replace("+", " ")
         weather = get_weather(location)
-        traffic = get_traffic(location)
         local_url = get_local_news_url(location)
         local_headlines = get_site_data(local_url, limit=3)
 
@@ -102,9 +91,6 @@ def main() -> None:
 
         <h3>{html.escape(display_location)} Weather</h3>
         <p>{html.escape(weather)}</p>
-
-        <h3>Local Traffic</h3>
-        {traffic}
 
         <h3>World Headlines</h3>
         {world_headlines}
