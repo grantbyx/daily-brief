@@ -9,10 +9,10 @@ import feedparser
 # variables
 RECIPIENTS = [
     ("grantbyxbe@yahoo.com", "Grant", "Cincinnati"), # may be written as 'New+York'
-    ("vbyxbe0208@gmail.com", "Vanessa", "Cincinnati")
+    #("vbyxbe0208@gmail.com", "Vanessa", "Cincinnati")
 ]
-NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" # 1004 is world news
-NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml"    # 1055 is sports
+NPR_WORLD_HEADLINES = "https://feeds.npr.org/1002/rss.xml" # 1002 is top stories
+NPR_SPORTS          = "https://feeds.npr.org/1055/rss.xml" # 1055 is sports
 
 
 def get_weather(location: str) -> str:
@@ -33,7 +33,7 @@ def get_weather(location: str) -> str:
         return f"Could not fetch weather data: {e}"
 
 
-def get_site_data(feed_url: str, limit: int = 5) -> tuple[str, str]:
+def get_site_data(feed_url: str, limit: int = 3) -> str:
     feed = feedparser.parse(feed_url)
     items = []
 
@@ -43,6 +43,10 @@ def get_site_data(feed_url: str, limit: int = 5) -> tuple[str, str]:
         items.append(f'<li>{title} &rarr; <a href="{link}">Link</a></li>')
 
     return f"<ul>\n{''.join(items)}\n</ul>"
+
+
+def get_local_news_url(location: str) -> str:
+    return f"https://news.google.com/rss/search?q={location}+local+news&hl=en-US&gl=US&ceid=US:en"
 
 
 def send_email(
@@ -65,8 +69,8 @@ def send_email(
 
 def main() -> None:
     date_string = datetime.now().strftime("%A, %B %d %Y") # Wednesday, December 23 2026
-    headlines = get_site_data(NPR_HEADLINES, limit=5)
-    sports = get_site_data(NPR_SPORTS, limit=5)
+    world_headlines = get_site_data(NPR_WORLD_HEADLINES, limit=3)
+    sports = get_site_data(NPR_SPORTS, limit=3)
 
     smtp_user = os.environ["SMTP_USER"]
     smtp_app_password = os.environ["SMTP_APP_PASSWORD"]
@@ -74,6 +78,8 @@ def main() -> None:
     for email, name, location in RECIPIENTS:
         weather = get_weather(location)
         display_location = location.replace("+", " ")
+        local_url = get_local_news_url(location)
+        local_headlines = get_site_data(local_url, limit=3)
 
         payload = f"""\
 <html>
@@ -84,8 +90,14 @@ def main() -> None:
         <h3>{html.escape(display_location)} Weather</h3>
         <p>{html.escape(weather)}</p>
 
-        <h3>Headlines</h3>
-        {headlines}
+        <h3>Local Traffic</h3>
+        <p>Coming soon...</p>
+
+        <h3>World Headlines</h3>
+        {world_headlines}
+
+        <h3>Local Headlines</h3>
+        {local_headlines}
 
         <h3>Sports</h3>
         {sports}
