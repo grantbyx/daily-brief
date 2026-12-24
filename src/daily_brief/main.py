@@ -7,8 +7,8 @@ import feedparser
 
 # variables
 RECIPIENTS = [
-    ("grantbyxbe@yahoo.com", "Cincinnati"),
-    ("grantbyxbe@yahoo.com", "New+York")
+    ("grantbyxbe@yahoo.com", "Grant", "Cincinnati"),
+    ("grantbyxbe@yahoo.com", "Grant2", "New+York")
 ]
 NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" # 1004 is world news
 NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml"    # 1055 is sports
@@ -43,13 +43,13 @@ def get_site_data(feed_url: str, limit: int = 5) -> str:
 def send_email(
     smtp_user: str,
     app_password: str,
-    to_email: str,
+    email: str,
     subject: str,
     body: str,
 ) -> None:
     msg = EmailMessage()
     msg["From"] = smtp_user
-    msg["To"] = to_email
+    msg["To"] = email
     msg["Subject"] = subject
     msg.set_content(body)
 
@@ -66,12 +66,12 @@ def main() -> None:
     #smtp_user = os.environ["SMTP_USER"]
     #app_password = os.environ["SMTP_APP_PASSWORD"]
 
-    for to_email, location in RECIPIENTS:
+    for email, name, location in RECIPIENTS:
         weather = get_weather(location)
         display_location = location.replace("+", " ")
 
         payload = (
-            f"TEST's Daily Brief\n"
+            f"{name}'s Daily Brief\n"
             f"{date_string}\n\n"
             f"{display_location} Weather:\n{weather}\n"
             f"Headlines:\n{headlines}\n"
@@ -80,7 +80,7 @@ def main() -> None:
         print(payload)
 
         #email_subject = f"Daily Brief ({display_location}) — {date_string}"
-        #send_email(smtp_user, app_password, to_email, email_subject, payload)
+        #send_email(smtp_user, app_password, email, email_subject, payload)
 
 if __name__ == "__main__":
     main()
