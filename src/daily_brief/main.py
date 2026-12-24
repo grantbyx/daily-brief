@@ -35,17 +35,15 @@ def get_weather(location: str) -> str:
 
 def get_site_data(feed_url: str, limit: int = 5) -> tuple[str, str]:
     feed = feedparser.parse(feed_url)
-    plain_items = []
-    html_items = []
+    items = []
 
     for entry in feed.entries[:limit]:
         title = html.escape(entry.title)
         link = html.escape(entry.link, quote=True)
 
-        plain_items.append(f"• {entry.title}\n  {entry.link}")
-        html_items.append(f'<li>{title} &rarr; <a href="{link}">Link</a></li>')
+        items.append(f'<li>{title} &rarr; <a href="{link}">Link</a></li>')
 
-    return "\n".join(plain_items), f"<ul>\n{''.join(html_items)}\n</ul>"
+    return f"<ul>\n{''.join(items)}\n</ul>"
 
 
 def send_email(
