@@ -8,7 +8,7 @@ import feedparser
 # variables
 RECIPIENTS = [
     ("grantbyxbe@yahoo.com", "Grant", "Cincinnati"),
-    ("grantbyxbe@yahoo.com", "Grant2", "New+York")
+    #("grantbyxbe@yahoo.com", "Grant2", "New+York")
 ]
 NPR_HEADLINES = "https://feeds.npr.org/1004/rss.xml" # 1004 is world news
 NPR_SPORTS = "https://feeds.npr.org/1055/rss.xml"    # 1055 is sports
@@ -42,7 +42,7 @@ def get_site_data(feed_url: str, limit: int = 5) -> str:
 
 def send_email(
     smtp_user: str,
-    app_password: str,
+    smtp_app_password: str,
     email: str,
     subject: str,
     body: str,
@@ -54,7 +54,7 @@ def send_email(
     msg.set_content(body)
 
     with smtplib.SMTP_SSL("smtp.gmail.com", 465) as server:
-        server.login(smtp_user, app_password)
+        server.login(smtp_user, smtp_app_password)
         server.send_message(msg)
 
 
@@ -63,8 +63,8 @@ def main() -> None:
     headlines = get_site_data(NPR_HEADLINES, limit=5)
     sports = get_site_data(NPR_SPORTS, limit=5)
 
-    #smtp_user = os.environ["SMTP_USER"]
-    #app_password = os.environ["SMTP_APP_PASSWORD"]
+    smtp_user = os.environ["SMTP_USER"]
+    smtp_app_password = os.environ["SMTP_APP_PASSWORD"]
 
     for email, name, location in RECIPIENTS:
         weather = get_weather(location)
@@ -77,10 +77,10 @@ def main() -> None:
             f"Headlines:\n{headlines}\n"
             f"Sports:\n{sports}\n"
         )
-        print(payload)
+        #print(payload)
 
-        #email_subject = f"Daily Brief ({display_location}) — {date_string}"
-        #send_email(smtp_user, app_password, email, email_subject, payload)
+        email_subject = f"Daily Brief — {date_string}"
+        send_email(smtp_user, smtp_app_password, email, email_subject, payload)
 
 if __name__ == "__main__":
     main()
