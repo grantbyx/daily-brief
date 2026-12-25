@@ -8,14 +8,15 @@ import feedparser
 
 # variables
 RECIPIENTS = [ # may be written as 'New+York'
-    ("grantbyx@gmail.com", "Grant", "Cincinnati"),
-    ("vbyxbe0208@gmail.com", "Vanessa", "Cincinnati"),
-    ("stacey.byxbe@wifr.com", "Stacey", "Rockton"),
-    ("tbyxbe@mecogroup.com", "Todd", "Rockford"),
-    ("mackenziebyxbe1997@yahoo.com", "Pon", "Milwaukee"),
-    ("wendyaprice63@gmail.com", "Wendy", "Joliet"),
-    ("fentonhj@yahoo.com", "Harrison", "Washington+DC"),
-    ("sagsnow@gmail.com", "Sagane", "Conifer")
+    #("grantbyx@gmail.com", "Grant", "Cincinnati"),
+    #("vbyxbe0208@gmail.com", "Vanessa", "Cincinnati"),
+    #("stacey.byxbe@gmail.com", "Stacey", "Rockton"),
+    #("tbyxbe@mecogroup.com", "Todd", "Rockford"),
+    #("mackenziebyxbe1997@yahoo.com", "Pon", "Milwaukee"),
+    #("wendyaprice63@gmail.com", "Wendy", "Joliet"),
+    #("fentonhj@yahoo.com", "Harrison", "Washington+DC"),
+    #("sagsnow@gmail.com", "Sagane", "Conifer"),
+    ("jackcampbell1323@gmail.com", "Jack", "Milwaukee")
 ]
 NPR_WORLD_HEADLINES    = "https://feeds.npr.org/1004/rss.xml" # 1004 is world
 NPR_NATIONAL_HEADLINES = "https://feeds.npr.org/1003/rss.xml" # 1003 is national
