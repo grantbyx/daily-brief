@@ -2,7 +2,7 @@ name: Daily Brief
 
 on:
   schedule:
-    - cron: '15 9 * * *' # runs at 09:15 UTC every day (04:15 AM EST / 05:15 AM EDT)
+    - cron: '18 8 * * *' # minute, hour, day of the month, month, day of the week (UTC)
   # push:
   #   branches:
   #     - main
