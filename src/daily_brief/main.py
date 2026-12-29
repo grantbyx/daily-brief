@@ -118,6 +118,7 @@ def main() -> None:
 
         email_subject = f"Daily Brief - {date_string}"
         send_email(smtp_user, smtp_app_password, email, email_subject, payload)
+        print(f"Daily Brief sent to {name} ({email})")
 
 
 if __name__ == "__main__":
